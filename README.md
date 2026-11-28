@@ -500,19 +500,23 @@ When the AI response cannot be parsed as valid JSON, the application returns the
 │   ├── __init__.py
 │   ├── db_handler.py
 │   └── db_handler.pyi
+│
 ├── deprecated_assets/
 │   └── deprecated_app.py
+│
 ├── development_assets/
 │   ├── __init__.py
 │   ├── development_toggle.py
 │   ├── development_toggle.pyi
 │   └── result.json
+│
 ├── engine/
 │   ├── __init__.py
 │   ├── dataAcquisition.py
 │   ├── dataAcquisition.pyi
 │   ├── vision_model.py
 │   └── vision_model.pyi
+│
 ├── routes/
 │   ├── __init__.py
 │   ├── acquire.py
@@ -525,6 +529,7 @@ When the AI response cannot be parsed as valid JSON, the application returns the
 │   ├── profile.py
 │   ├── results.py
 │   └── upload.py
+│
 ├── static/
 │   ├── css/
 │   │   ├── acquireInfo.css
@@ -536,6 +541,7 @@ When the AI response cannot be parsed as valid JSON, the application returns the
 │   │   ├── profile.css
 │   │   ├── result.css
 │   │   └── upload.css
+│   │
 │   ├── js/
 │   │   ├── acquireInfo.js
 │   │   ├── error.js
@@ -543,9 +549,11 @@ When the AI response cannot be parsed as valid JSON, the application returns the
 │   │   ├── login.js
 │   │   ├── profile.js
 │   │   └── upload.js
+│   │
 │   └── uploads/
 │       ├── database/
 │       │   └── .gitkeep
+│       │
 │       ├── frontend/
 │       │   ├── 2.jpg
 │       │   ├── account_bg.jpg
@@ -556,6 +564,7 @@ When the AI response cannot be parsed as valid JSON, the application returns the
 │       │   ├── vegetables.jpg
 │       │   └── vegetables.png
 │       └── __init__.py
+│
 ├── templates/
 │   ├── acquireInfo.html
 │   ├── errorpage.html
@@ -566,12 +575,14 @@ When the AI response cannot be parsed as valid JSON, the application returns the
 │   ├── profile.html
 │   ├── result.html
 │   └── upload.html
+│
 ├── utils/
 │   ├── __init__.py
 │   ├── filenFolderPath.py
 │   ├── filenFolderPath.pyi
 │   ├── password_hash.py
 │   └── password_hash.pyi
+│
 ├── .env.example
 ├── .gitignore
 ├── app.py
