@@ -55,6 +55,14 @@ def register_acquire_page(app):
             soil = request.form.get("soil")
             symptoms = request.form.get("symptoms")
 
+            context_dict = {
+                "user" : user,
+                "user_image" : user_image,
+                "user_var" : user_var,
+                "profile_image" : profile_image,
+                "profile_name" : profile_data[0],
+            }
+
             prompt = dataAcquire.allFields(location, crop_season, temperature, humidity, rainfall, windspeed, variety, irrigation, soil, symptoms)
 
             databaseHandler.insertCropProperties(username, location, crop_season, temperature, humidity, rainfall, windspeed, variety, irrigation, soil, symptoms)
@@ -70,7 +78,8 @@ def register_acquire_page(app):
             if in_development:
                 try:
                     result_file = developmentPhase.developmentResult()
-                    return render_template("result.html", user=user, user_image=user_image, result=result_file, user_var = user_var, profile_image=profile_image, profile_name = profile_data[0], account_or_upload = "upload")
+                    # return render_template("result.html", user=user, user_image=user_image, result=result_file, user_var = user_var, profile_image=profile_image, profile_name = profile_data[0], account_or_upload = "upload")
+                    return render_template("result.html", result = result_file, account_or_upload = "upload", **context_dict)
 
                 except Exception as err:
                     session["allow_error_page"] = True
