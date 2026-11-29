@@ -17,7 +17,7 @@ def register_acquire_page(app):
     @app.route("/acquire", methods=["GET", "POST"])
     def acquire():
 
-        if "username" not in session:
+        if not session.get("username"):
             return redirect(url_for("account_page"))
 
         # msg = f"Hi {databaseHandler.username}!"
@@ -31,7 +31,7 @@ def register_acquire_page(app):
         image_path = databaseHandler.getImagePath(username)
         session["user-image"] = databaseHandler.imagePath
 
-        if session["username"] is None or session["user-image"] is None:
+        if session["user-image"] is None:
             return redirect(url_for("upload"))
 
         user = session["username"]
