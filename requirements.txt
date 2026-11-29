@@ -1,5 +1,6 @@
 annotated-types==0.8.0
 anyio==4.14.2
+ast_serialize==0.13.1
 bcrypt==5.0.0
 blinker==1.9.0
 certifi==2026.7.22
@@ -23,11 +24,16 @@ httpx==0.28.1
 idna==3.18
 itsdangerous==2.2.0
 Jinja2==3.1.6
+librt==0.17.0
 markdown-it-py==4.2.0
 MarkupSafe==3.0.3
 mdurl==0.1.2
+mypy==2.4.1
+mypy_extensions==1.2.0
 mysql-connector-python==26.7.0
 networkx==3.6.1
+nodeenv==1.12.0
+pathspec==1.1.1
 prompt_toolkit==3.0.53
 pyasn1==0.6.4
 pyasn1_modules==0.4.2
@@ -39,6 +45,7 @@ pydot==4.0.1
 Pygments==2.21.0
 PyMySQL==1.2.3
 pyparsing==3.3.2
+pyright==1.1.414
 python-dotenv==1.2.2
 PyYAML==6.0.3
 requests==2.34.2
