@@ -41,6 +41,13 @@ def register_acquire_page(app):
         user_image = os.path.relpath(user_image, static_path).replace("\\", "/")
 
         # print("User image path:", user_image)
+        context_dict = {
+            "user" : user,
+            "user_image" : user_image,
+            "user_var" : user_var,
+            "profile_image" : profile_image,
+            "profile_name" : profile_data[0],
+        }
 
         if request.method == "POST":
 
@@ -55,13 +62,6 @@ def register_acquire_page(app):
             soil = request.form.get("soil")
             symptoms = request.form.get("symptoms")
 
-            context_dict = {
-                "user" : user,
-                "user_image" : user_image,
-                "user_var" : user_var,
-                "profile_image" : profile_image,
-                "profile_name" : profile_data[0],
-            }
 
             prompt = dataAcquire.allFields(location, crop_season, temperature, humidity, rainfall, windspeed, variety, irrigation, soil, symptoms)
 
@@ -91,9 +91,7 @@ def register_acquire_page(app):
             # print(result)
             # print("AI Result:")
 
-            if result is None:
-                # return render_template("acquireInfo.html", user=user, user_image = user_image, user_var = user_var, profile_image=profile_image,profile_name = profile_data[0],error="Unable to generate a valid diagnosis.", account_or_upload="upload",)
-                
+            if result is None:                
                 session["allow_error_page"] = True
                 return render_template("errorpage.html")
 
@@ -111,9 +109,9 @@ def register_acquire_page(app):
                 session["allow_error_page"] = True
                 return render_template("errorpage.html")
 
-            return render_template(
-                "result.html", user=user, user_image=user_image, result=result, user_var = user_var, profile_image=profile_image, profile_name = profile_data[0], account_or_upload = "upload"
-            )
+            # return render_template("result.html", user=user, user_image=user_image, result=result, user_var = user_var, profile_image=profile_image, profile_name = profile_data[0], account_or_upload = "upload")
+            return render_template("result.html", result = result, account_or_upload = "upload", **context_dict)
             
 
-        return render_template("acquireInfo.html", user=user, user_image=user_image, user_var = user_var, profile_image=profile_image, profile_name = profile_data[0], account_or_upload="upload",)
+        # return render_template("acquireInfo.html", user=user, user_image=user_image, user_var = user_var, profile_image=profile_image, profile_name = profile_data[0], account_or_upload="upload",)
+        return render_template("acquireInfo.html", account_or_upload = "upload", **context_dict)
