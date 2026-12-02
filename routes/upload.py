@@ -19,6 +19,12 @@ def register_upload_page(app):
         profile_data = databaseHandler.getProfileData(username)
         profile_image = folderHandler.getPFPImage(app.root_path, username)
 
+        context_dict = {
+            "user_var" : user_var,
+            "profile_image" : profile_image,
+            "profile_name" : profile_data[0],
+        }
+
         # return render_template("upload.html", user_var = msg, account_or_upload = "upload")
 
         if request.method == "POST":
@@ -38,4 +44,5 @@ def register_upload_page(app):
                 databaseHandler.getImagePath(username)
                 return redirect(url_for("acquire"))
 
-        return render_template("upload.html", user_var= user_var, profile_image=profile_image, profile_name = profile_data[0], account_or_upload="upload")
+        # return render_template("upload.html", user_var = user_var, profile_image = profile_image, profile_name = profile_data[0], account_or_upload = "upload")
+        return render_template("upload.html", **context_dict, account_or_upload = "upload")
