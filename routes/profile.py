@@ -24,16 +24,20 @@ def register_profile_page(app):
                 if data.get("remove_image") is True:
 
                     try:
-                        for item in Path(folderHandler.pfp_custom).iterdir():
-                            if item.is_file():
-                                item.unlink()
+
+                        image = folderHandler.getCustomPfP()
+                        image_path = Path(image)
+
+                        if image_path.exists() and image_path.is_file():
+                            image_path.unlink()
+
 
                         return jsonify({
                             "status": "success"
                         }), 200
 
                     except OSError as err:
-                        # print("Remove PFP error:", err)
+                        print("Remove PFP error:", err)
 
                         return jsonify({
                             "status": "error"
