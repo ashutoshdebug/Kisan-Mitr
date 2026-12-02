@@ -19,7 +19,14 @@ def register_result_page(app):
         profile_image = folderHandler.getPFPImage(app.root_path, username)
         profile_data = databaseHandler.getProfileData(username)
 
+        context_dict = {
+            "profile_image" : profile_image,
+            "user_var" : user_var,
+            "profile_name" : profile_data[0]
+        }
+
         if not vision_Model.result_generated:
             return redirect(url_for("upload"))
 
-        return render_template("result.html", account_or_upload="upload", profile_image=profile_image, user_var = user_var, profile_name = profile_data[0])
+        # return render_template("result.html", account_or_upload = "upload", profile_image = profile_image, user_var = user_var, profile_name = profile_data[0])
+        return render_template("result.html", account_or_upload = "upload", **context_dict)
