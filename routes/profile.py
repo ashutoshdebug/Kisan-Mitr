@@ -61,17 +61,23 @@ def register_profile_page(app):
 
         profile_image = folderHandler.getPFPImage(app.root_path, username)
 
+        user_var = True
+        
         has_custom_profile_image = (
             folderHandler.getCustomPfP() is not None
         )
 
-        return render_template(
-            "profile.html",
-            user_var=True,
-            profile_name=profile_data[0],
-            profile_image=profile_image,
-            has_custom_profile_image=has_custom_profile_image,
-            profile_name_user=profile_data[0],
-            profile_email=profile_data[1],
-            profile_username=profile_data[2]
-        )
+        context_dict = {
+            "user_var" : user_var,
+            "profile_name" : profile_data[0],
+            "profile_image" : profile_image,
+            "has_custom_profile_image" : has_custom_profile_image,
+            "profile_name_user" : profile_data[0],
+            "profile_email" : profile_data[1],
+            "profile_username" : profile_data[2]
+        }
+
+
+        # return render_template("profile.html", user_var = True, profile_name = profile_data[0], profile_image = profile_image, has_custom_profile_image = has_custom_profile_image, profile_name_user = profile_data[0], profile_email = profile_data[1], profile_username = profile_data[2])
+
+        return render_template("profile.html", **context_dict)
